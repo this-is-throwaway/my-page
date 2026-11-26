@@ -1,1 +1,62 @@
-<!DOCTYPE html><p>Your page will appear here.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v3 Test Site</title>
+  <style>
+    img { max-width: 100%; height: auto; }
+
+    /* Sections fade up into place as they scroll into view. */
+    .animate section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .animate section.visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate section { transform: none; transition: opacity 0.3s; }
+    }
+  </style>
+</head>
+<body>
+  <h1>v3 Test Site</h1>
+
+  <section id="travel">
+    <h2>Travel</h2>
+    <p>I like to travel to Minnesota, Illinois, Iowa, and Wisconsin.</p>
+    <img src="anuja-kulkarni-ccIN0U2uPuI-unsplash.jpg" alt="A grand old stone building with domes, surrounded by palm trees">
+  </section>
+
+  <section id="hobbies">
+    <h2>Hobbies</h2>
+    <p>Eating Culver's and hunting and fishing.</p>
+    <img src="adrian-infernus-s0atEkqTbG0-unsplash.jpg" alt="A forest in autumn colours seen from above, with a dirt track running through it">
+  </section>
+
+  <section id="work">
+    <h2>Work</h2>
+    <p>I am a midwestern travel influencer focused on dinner clubs.</p>
+    <img src="thierry-lemaitre-spnFpvZua9o-unsplash.jpg" alt="A dark wooden house with pointed roofs and pumpkins by the front door">
+  </section>
+
+  <script>
+    // Fade each section in when it scrolls into view.
+    if ('IntersectionObserver' in window) {
+      document.body.classList.add('animate');
+      var watcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            watcher.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('section').forEach(function (s) { watcher.observe(s); });
+    }
+  </script>
+</body>
+</html>
